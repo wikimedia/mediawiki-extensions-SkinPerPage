@@ -1,12 +1,15 @@
 <?php
 
+namespace MediaWiki\Extension\SkinPerPage;
+
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Html\Html;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Parser\ParserOutput;
+use SkinFactory;
 
-class SkinPerPage implements
+class Hooks implements
 	\MediaWiki\Output\Hook\OutputPageParserOutputHook,
 	\MediaWiki\Hook\ParserFirstCallInitHook
 {

@@ -11,15 +11,15 @@
 	"url": "https://www.mediawiki.org/wiki/Extension:SkinPerPage",
 	"descriptionmsg": "skinperpage-desc",
 	"type": "parserhook",
-	"AutoloadClasses": {
-		"SkinPerPage": "includes/SkinPerPage.php"
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\SkinPerPage\\": "includes/"
 	},
 	"ExtensionMessagesFiles": {
 		"SkinPerPageMagic": "SkinPerPage.i18n.magic.php"
 	},
 	"HookHandlers": {
 		"main": {
-			"class": "SkinPerPage",
+			"class": "MediaWiki\\Extension\\SkinPerPage\\Hooks",
 			"services": [
 				"SkinFactory"
 			]

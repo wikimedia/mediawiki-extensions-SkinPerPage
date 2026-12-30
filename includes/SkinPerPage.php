@@ -3,14 +3,17 @@
 use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
 
-class SkinPerPage {
+class SkinPerPage implements
+	\MediaWiki\Hook\OutputPageParserOutputHook,
+	\MediaWiki\Hook\ParserFirstCallInitHook
+{
 	/**
 	 * Register our extension tag and parser function
 	 *
 	 * @param Parser $parser
 	 * @return bool
 	 */
-	public static function onParserFirstCallInit( Parser $parser ) {
+	public function onParserFirstCallInit( $parser ) {
 		# Old one for backwards compatibility
 		$parser->setHook( 'skin', [ __CLASS__, 'parserHook' ] );
 		# Function-style one that users should actually use
@@ -35,9 +38,9 @@ class SkinPerPage {
 	 *
 	 * @param OutputPage $out
 	 * @param ParserOutput $parserOutput
-	 * @return bool
+	 * @return void
 	 */
-	public static function onOutputPageParserOutput( OutputPage $out, ParserOutput $parserOutput ) {
+	public function onOutputPageParserOutput( $out, $parserOutput ): void {
 		$key = $parserOutput->getExtensionData( 'spp_skin' );
 		if ( $key !== null ) {
 			$key = strtolower( trim( $key ) );
@@ -63,13 +66,12 @@ class SkinPerPage {
 					)
 				);
 				// Don't try and set the request skin
-				return true;
+				return;
 			}
 
 			$skin = $skinFactory->makeSkin( $key );
 			RequestContext::getMain()->setSkin( $skin );
 		}
-		return true;
 	}
 
 	/**

@@ -17,13 +17,14 @@
 	"ExtensionMessagesFiles": {
 		"SkinPerPageMagic": "SkinPerPage.i18n.magic.php"
 	},
+	"HookHandlers": {
+		"main": {
+			"class": "SkinPerPage"
+		}
+	},
 	"Hooks": {
-		"ParserFirstCallInit": [
-			"SkinPerPage::onParserFirstCallInit"
-		],
-		"OutputPageParserOutput": [
-			"SkinPerPage::onOutputPageParserOutput"
-		]
+		"ParserFirstCallInit": "main",
+		"OutputPageParserOutput": "main"
 	},
 	"MessagesDirs": {
 		"SkinPerPage": [

@@ -1,12 +1,16 @@
 <?php
 
 use MediaWiki\Html\Html;
-use MediaWiki\MediaWikiServices;
 
 class SkinPerPage implements
 	\MediaWiki\Hook\OutputPageParserOutputHook,
 	\MediaWiki\Hook\ParserFirstCallInitHook
 {
+	public function __construct(
+		private readonly SkinFactory $skinFactory,
+	) {
+	}
+
 	/**
 	 * Register our extension tag and parser function
 	 *
@@ -49,9 +53,7 @@ class SkinPerPage implements
 			// logic from normalizeKey() but without the fallback to
 			// $wgDefaultSkin or $wgFallbackSkin, and no support for the
 			// numeric settings '0' and '2' for the default or for cologneblue.
-			$skinFactory = MediaWikiServices::getInstance()->getSkinFactory();
-
-			$allowedSkins = $skinFactory->getAllowedSkins();
+			$allowedSkins = $this->skinFactory->getAllowedSkins();
 			// Make keys lowercase for case-insensitive matching.
 			$allowedSkins = array_change_key_case( $allowedSkins, CASE_LOWER );
 
@@ -69,7 +71,7 @@ class SkinPerPage implements
 				return;
 			}
 
-			$skin = $skinFactory->makeSkin( $key );
+			$skin = $this->skinFactory->makeSkin( $key );
 			RequestContext::getMain()->setSkin( $skin );
 		}
 	}

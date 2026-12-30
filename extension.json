@@ -19,7 +19,10 @@
 	},
 	"HookHandlers": {
 		"main": {
-			"class": "SkinPerPage"
+			"class": "SkinPerPage",
+			"services": [
+				"SkinFactory"
+			]
 		}
 	},
 	"Hooks": {

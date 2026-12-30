@@ -7,11 +7,11 @@ use MediaWiki\Html\Html;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Parser\ParserOutput;
-use SkinFactory;
+use MediaWiki\Skin\SkinFactory;
 
 class Hooks implements
 	\MediaWiki\Output\Hook\OutputPageParserOutputHook,
-	\MediaWiki\Hook\ParserFirstCallInitHook
+	\MediaWiki\Parser\Hook\ParserFirstCallInitHook
 {
 	public function __construct(
 		private readonly SkinFactory $skinFactory,

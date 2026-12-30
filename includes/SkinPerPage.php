@@ -19,9 +19,9 @@ class SkinPerPage implements
 	 */
 	public function onParserFirstCallInit( $parser ) {
 		# Old one for backwards compatibility
-		$parser->setHook( 'skin', [ __CLASS__, 'parserHook' ] );
+		$parser->setHook( 'skin', $this->parserHook( ... ) );
 		# Function-style one that users should actually use
-		$parser->setFunctionHook( 'useskin', [ __CLASS__, 'useskinHook' ] );
+		$parser->setFunctionHook( 'useskin', $this->useskinHook( ... ) );
 		return true;
 	}
 
@@ -31,8 +31,9 @@ class SkinPerPage implements
 	 * @param array $attribs
 	 * @param Parser $parser
 	 * @return string
+	 * @suppress PhanUnusedPrivateMethodParameter Used as callback with fix signature
 	 */
-	public static function parserHook( $text, $attribs, Parser $parser ) {
+	private function parserHook( $text, $attribs, Parser $parser ) {
 		$parser->getOutput()->setExtensionData( 'spp_skin', $text );
 		return '';
 	}
@@ -82,7 +83,7 @@ class SkinPerPage implements
 	 * @param Parser $parser
 	 * @param string $skin
 	 */
-	public static function useskinHook( Parser $parser, $skin = '' ) {
-		self::parserHook( $skin, [], $parser );
+	private function useskinHook( Parser $parser, $skin = '' ) {
+		$this->parserHook( $skin, [], $parser );
 	}
 }

@@ -27,13 +27,9 @@ class SkinPerPage implements
 
 	/**
 	 * Handler for <skin>foo</skin>
-	 * @param string $text
-	 * @param array $attribs
-	 * @param Parser $parser
-	 * @return string
 	 * @suppress PhanUnusedPrivateMethodParameter Used as callback with fix signature
 	 */
-	private function parserHook( $text, $attribs, Parser $parser ) {
+	private function parserHook( string $text, array $attribs, Parser $parser ): string {
 		$parser->getOutput()->setExtensionData( 'spp_skin', $text );
 		return '';
 	}
@@ -79,11 +75,8 @@ class SkinPerPage implements
 
 	/**
 	 * Handler for {{#useskin:foo}}
-	 *
-	 * @param Parser $parser
-	 * @param string $skin
 	 */
-	private function useskinHook( Parser $parser, $skin = '' ) {
+	private function useskinHook( Parser $parser, string $skin = '' ): void {
 		$this->parserHook( $skin, [], $parser );
 	}
 }
